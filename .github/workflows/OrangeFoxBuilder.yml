@@ -1,4 +1,4 @@
-name: OrangeFox - Build
+name: Build
 
 on:
   workflow_dispatch:
@@ -11,7 +11,6 @@ on:
         options:
         - 14.1
         - 12.1
-        - 11.0
       DEVICE_TREE:
         description: 'Custom Recovery Tree'
         required: true
@@ -34,18 +33,11 @@ on:
         default: 'recovery'
         type: choice
         options:
-        - boot
         - recovery
-        - vendorboot
       LDCHECK:
         description: 'Path of blobs to check' 
         required: true
         default: 'system/bin/qseecomd'
-      RECOVERY_TAR:
-        description: 'Release recovery.tar For Samsung devices'
-        required: false
-        default: false
-        type: boolean
       RECOVERY_INSTALLER:
         description: 'Include recovery installer zip'
         type: boolean
@@ -178,14 +170,6 @@ jobs:
         fi
       continue-on-error: true
         
-    - name: Recovery to tar for Samsung devices
-      run: |
-        if [ ${{ github.event.inputs.RECOVERY_TAR }} = true ]; then
-          cd ${{ env.FILE_PATH }}/
-          tar -cvf ${{ env.RECOVERY_TYPE }}.tar ${{ env.RECOVERY_TYPE }}.img
-        fi
-      continue-on-error: true
-
     - name: Upload to Release
       if: env.CHECK_IMG_IS_OK == 'true'
       uses: softprops/action-gh-release@v1
