@@ -52,11 +52,11 @@ jobs:
         git config --global user.email "Szeslabs@gmail.com"
         git clone https://gitlab.com/OrangeFox/sync.git
         cd sync
-        ./orangefox_sync.sh --branch ${{ github.event.inputs.MANIFEST_BRANCH }} --path ${GITHUB_WORKSPACE}/fox_${{ github.event.inputs.MANIFEST_BRANCH }}
+        ./orangefox_sync.sh --branch ${{ github.event.inputs.MANIFEST_BRANCH }} --path ${GITHUB_WORKSPACE}/OrangeFox/fox_${{ github.event.inputs.MANIFEST_BRANCH }}
 
     - name: Clone Device Tree
       run: |
-        cd ${GITHUB_WORKSPACE}/fox_${{ github.event.inputs.MANIFEST_BRANCH }}
+        cd ${GITHUB_WORKSPACE}/OrangeFox/fox_${{ github.event.inputs.MANIFEST_BRANCH }}
         git clone ${{ env.DEVICE_TREE }} -b fox_${{ github.event.inputs.MANIFEST_BRANCH }} ./device/xiaomi/${{ env.DEVICE_NAME }}
         cd device/xiaomi/${{ env.DEVICE_NAME }}
         echo "COMMIT_ID=$(git rev-parse HEAD)" >> $GITHUB_ENV
